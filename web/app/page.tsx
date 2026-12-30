@@ -3,9 +3,12 @@
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 
+type Source = { id: number; title: string };
+
 export default function Home() {
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
+  const [sources, setSources] = useState<Source[]>([]);
   const [loading, setLoading] = useState(false);
 
   async function handleAsk(e: React.FormEvent) {
@@ -17,6 +20,7 @@ export default function Home() {
     const res = await fetch("http://localhost:8000/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question }) })
     const data = await res.json();
     setAnswer(data.answer);
+    setSources(data.sources);
 
     setLoading(false);
   }
@@ -39,9 +43,16 @@ export default function Home() {
         </button>
       </form>
       {answer && (
+        <>
         <div className="mt-6 rounded border p-4 space-y-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6">
           <ReactMarkdown>{answer}</ReactMarkdown>
         </div>
+        <ul>
+      {sources.map((s) => (
+        <li key={s.id}>[{s.id}] {s.title}</li>
+      ))}
+      </ul>
+      </>
       )}
     </main>
   );
