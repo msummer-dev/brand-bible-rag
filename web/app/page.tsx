@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ReactMarkdown from "react-markdown";
 
 export default function Home() {
   const [question, setQuestion] = useState("");
@@ -38,8 +39,8 @@ export default function Home() {
         </button>
       </form>
       {answer && (
-        <div className="mt-6 whitespace-pre-wrap rounded border p-4">
-          {answer}
+        <div className="mt-6 rounded border p-4 space-y-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6">
+          <ReactMarkdown>{answer}</ReactMarkdown>
         </div>
       )}
     </main>
