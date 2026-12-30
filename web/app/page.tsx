@@ -16,7 +16,7 @@ export default function Home() {
     if (!question.trim()) return;
     setLoading(true);
     setAnswer("");
-
+    setSources([]);
     const res = await fetch("http://localhost:8000/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question }) })
     const data = await res.json();
     setAnswer(data.answer);
@@ -24,6 +24,7 @@ export default function Home() {
 
     setLoading(false);
   }
+  const citedSources = sources.filter((s) => answer.includes(`[${s.id}]`));   
 
   return (
     <main className="mx-auto max-w-2xl p-8">
@@ -47,8 +48,9 @@ export default function Home() {
         <div className="mt-6 rounded border p-4 space-y-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6">
           <ReactMarkdown>{answer}</ReactMarkdown>
         </div>
-        <ul>
-      {sources.map((s) => (
+        <h3 className="mt-4 text-sm font-semibold text-gray-300">Sources</h3>
+        <ul className="text-sm text-gray-400 mt-1 space-y-1">
+      {citedSources.map((s) => (
         <li key={s.id}>[{s.id}] {s.title}</li>
       ))}
       </ul>
