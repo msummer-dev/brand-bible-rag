@@ -22,5 +22,5 @@ class AskRequest(BaseModel):
 @app.post("/ask")
 def ask_endpoint(req: AskRequest):
     # call ask() with req.question
-    answer = ask(req.question)
-    return {"answer": answer}
+    answer, sources = ask(req.question)
+    return {"answer": answer, "sources": sources}

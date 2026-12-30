@@ -29,7 +29,7 @@ with open("evals.json") as f:
     evals = json.load(f)
 score = 0
 for item in evals:
-    answer = ask(item["question"])
+    answer, _ = ask(item["question"])
     if item["in_docs"]:
         passed = judge(item["question"], item["expected"], answer)
     else:
@@ -40,4 +40,5 @@ for item in evals:
     print("PASS" if passed else "FAIL", item["question"])
     if not passed:
         print(answer)
+   
 print(f"{score}/{len(evals)}")
