@@ -41,7 +41,7 @@ def ask(question):
         zip(results["documents"][0], results["metadatas"][0]), start=1):
         context += f"--- [{i}] ({meta['filename']}) ---\n" 
         context += doc + "\n\n"
-        sources.append({"id": i, "title": doc.splitlines()[0]})
+        sources.append({"id": i, "title": doc.splitlines()[0].lstrip("# ")})
 
     prompt = f"""Answer using only the sources below.
     Cite sources like [1] after each fact.
