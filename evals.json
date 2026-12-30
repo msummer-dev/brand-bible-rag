@@ -1,0 +1,93 @@
+[
+  {
+    "question": "Which brand is the market leader in petite?",
+    "expected": "Pepper",
+    "in_docs": true
+  },
+  {
+    "question": "What cup sizes does Pepper carry?",
+    "expected": "AA, A, B",
+    "in_docs": true
+  },
+  {
+    "question": "Where is Pepper sold?",
+    "expected": "DTC, Amazon, Urban Outfitters",
+    "in_docs": true
+  },
+  {
+    "question": "What was Pepper's revenue in 2025?",
+    "expected": "$7.5M",
+    "in_docs": true
+  },
+  {
+    "question": "How much did Pepper fundraise on Kickstarter?",
+    "expected": "$47,320",
+    "in_docs": true
+  },
+  {
+    "question": "How many people were on the waitlist before Pepper's Kickstarter launched?",
+    "expected": "1000",
+    "in_docs": true
+  },
+  {
+    "question": "What year did The Little Bra Company start",
+    "expected": "2007",
+    "in_docs": true
+  },
+  {
+    "question": "How was The Little Bra Company funded",
+    "expected": "Bootstrapped",
+    "in_docs": true
+  },
+  {
+    "question": "Where is THe Little Bra Company products on?",
+    "expected": "DTC site, wholesale",
+    "in_docs": true
+  },
+  {
+    "question": "What is The Little Bra Company's revenue per year",
+    "expected": "4.9M",
+    "in_docs": true
+  },
+  {
+    "question": "Who founded The Little Bra Company",
+    "expected": "Emily Lau",
+    "in_docs": true
+  },
+  {
+    "question": "When was LuLaLu founded",
+    "expected": "2007",
+    "in_docs": true
+  },
+  {
+    "question": "What sizes does LuLaLu carry",
+    "expected": "AAA, AA, A",
+    "in_docs": true
+  },
+  {
+    "question": "What's the best food for a wiener dog?",
+    "expected": "I don't know",
+    "in_docs": false
+  },
+  {
+    "question": "What's Skims revenue?",
+    "expected": "Over $1 billion",
+    "in_docs": true
+  },
+  {
+    "question": "What's Pepper's return policy?",
+    "expected": "I don't know",
+    "in_docs": false
+  },
+    {
+    "question": "What sizes does Aerie carry?",
+    "expected": "I don't know",
+    "in_docs": false
+  },
+    {
+    "question": "Why did Pepper shut down?",
+    "expected": "the sources don't say Pepper shut down",
+    "in_docs": false
+  }
+
+]
