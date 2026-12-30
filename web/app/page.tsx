@@ -17,7 +17,7 @@ export default function Home() {
     setLoading(true);
     setAnswer("");
     setSources([]);
-    const res = await fetch("http://localhost:8000/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question }) })
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/ask`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question }) })
     const data = await res.json();
     setAnswer(data.answer);
     setSources(data.sources);
