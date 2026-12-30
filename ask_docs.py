@@ -73,6 +73,7 @@ def ask(question):
 
 
 if __name__ == "__main__":
-    answer, sources = input("Ask a question: ")
+    question = input("Ask a question: ")
+    answer, sources = ask(question)
     print(answer)
     print(sources)
