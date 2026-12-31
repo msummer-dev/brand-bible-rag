@@ -10,7 +10,7 @@ app = FastAPI()
 # Lets your Next.js page (port 3000) call this API (port 8000), like AddCors in ASP.NET
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=os.environ.get("ALLOWED_ORIGINS", "http://localhost:3000").split(","),,
+    allow_origins=os.environ.get("ALLOWED_ORIGINS", "http://localhost:3000").split(","),
     allow_methods=["*"],
     allow_headers=["*"],
 )
